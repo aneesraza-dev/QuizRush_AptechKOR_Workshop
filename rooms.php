@@ -61,6 +61,7 @@ pageTop('Rooms', true);
         </select></label>
       <button name="do" value="create">Create new room</button>
     </form>
+    <p><a class="button" href="import.php">Import Quiz from CSV</a></p>
     <section class="card">
       <h2>Active rooms</h2>
       <div class="scroll"><table>
@@ -68,7 +69,8 @@ pageTop('Rooms', true);
         <?php foreach ($rooms as $r): ?>
           <tr<?= (int) ($_GET['new'] ?? 0) === (int) $r['id'] ? ' class="new"' : '' ?>>
             <td><b><?= h($r['code']) ?></b></td><td><?= h($r['quiz_title']) ?></td><td><span class="badge <?= h($r['phase']) ?>"><?= h(ucfirst($r['phase'])) ?></span></td><td><?= (int) $r['players'] ?></td>
-            <td class="actions"><a class="button" href="host.php?room=<?= (int) $r['id'] ?>" target="room<?= (int) $r['id'] ?>">Open</a>
+            <td class="actions"><?php if ($r['phase'] === 'lobby'): ?><a class="button" href="import.php?room=<?= (int) $r['id'] ?>">Import CSV</a><?php endif ?>
+              <a class="button" href="host.php?room=<?= (int) $r['id'] ?>" target="room<?= (int) $r['id'] ?>">Open</a>
               <?php if ($r['phase'] !== 'finished'): ?><form method="post" onsubmit="return confirm('Close this room?')"><?= csrfField() ?><input type="hidden" name="room_id" value="<?= (int) $r['id'] ?>"><button class="ghost" name="do" value="close">Close</button></form><?php endif ?></td></tr>
         <?php endforeach ?>
         <?php if (!$rooms): ?><tr><td colspan="5">No rooms yet.</td></tr><?php endif ?>
