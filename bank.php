@@ -96,6 +96,7 @@ function questionForm(array $q, int $quizId, string $token, array $fields): void
       <label>New quiz name <input name="title" maxlength="80" required></label>
       <button name="do" value="add_quiz">Create quiz</button>
     </form>
+    <p><a class="button" href="import.php?quiz=<?= (int) ($quiz['id'] ?? 0) ?>">Import Quiz from CSV</a></p>
     <nav>
       <?php foreach ($quizzes as $z): ?>
         <a class="btn <?= $quiz && $quiz['id'] === $z['id'] ? 'active' : '' ?>" href="bank.php?quiz=<?= (int) $z['id'] ?>"><?= h($z['title']) ?> (<?= (int) $z['n'] ?>)</a>
